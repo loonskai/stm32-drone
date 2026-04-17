@@ -1,0 +1,26 @@
+[package]
+name = "stm32_drone"
+version = "0.1.0"
+description = "Demo for MTM"
+license = "MIT OR Apache-2.0"
+edition = "2021"
+
+[dependencies]
+embassy-executor = { version = "0.8", features = ["arch-cortex-m", "executor-thread"] }
+embassy-time = { version = "0.4" }
+embassy-stm32 = { version = "0.3", features = ["stm32f303vc", "time-driver-tim2", "memory-x"] }
+cortex-m = { version = "0.7", features = ["inline-asm", "critical-section-single-core"] }
+cortex-m-rt = "0.7"
+defmt = "1.0"
+defmt-rtt = "0.4"
+panic-probe = { version = "0.3", features = ["print-defmt"] }
+
+[[bin]]
+name = "stm32_drone"
+test = false
+
+[profile.release]
+opt-level = "s"
+debug = 2
+lto = true
+
